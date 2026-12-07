@@ -30,8 +30,8 @@ fbq('track', 'Lead'); // use "Lead" as the conversion event in your ad set
 
 <script>
 // go.html?src=ad1  ->  https://t.me/lutsk_electricity_queue_bot?start=ad1
-var src = (new URLSearchParams(location.search).get('src') || '')
-            .replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64);
+var q = new URLSearchParams(location.search);
+var src = (q.get('start') || q.get('src') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64);
 var url = 'https://t.me/' + BOT + (src ? '?start=' + src : '');
 document.addEventListener('DOMContentLoaded', function () {
   document.getElementById('link').href = url;
