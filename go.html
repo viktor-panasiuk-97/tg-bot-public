@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Відкриваємо Telegram…</title>
+
+<script>
+// ====== SETTINGS (edit only these two lines) ======
+var PIXEL_ID = 'YOUR_PIXEL_ID';
+var BOT      = 'lutsk_electricity_queue_bot';
+// ==================================================
+</script>
+
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', PIXEL_ID);
+fbq('track', 'PageView');
+fbq('track', 'Lead'); // use "Lead" as the conversion event in your ad set
+</script>
+<!-- End Meta Pixel -->
+
+<script>
+// go.html?src=ad1  ->  https://t.me/lutsk_electricity_queue_bot?start=ad1
+var src = (new URLSearchParams(location.search).get('src') || '')
+            .replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64);
+var url = 'https://t.me/' + BOT + (src ? '?start=' + src : '');
+document.addEventListener('DOMContentLoaded', function () {
+  document.getElementById('link').href = url;
+});
+setTimeout(function () { location.replace(url); }, 800); // time for the Pixel to fire
+</script>
+<noscript><meta http-equiv="refresh" content="1; url=https://t.me/lutsk_electricity_queue_bot"></noscript>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:420px;margin:20vh auto;padding:0 16px;text-align:center;color:#222}
+  a{color:#0088cc}
+</style>
+</head>
+<body>
+<p>Відкриваємо Telegram…</p>
+<p><a id="link" href="https://t.me/lutsk_electricity_queue_bot">Натисніть тут, якщо нічого не сталося</a></p>
+<p style="font-size:13px"><a href="privacy.html">Політика конфіденційності</a></p>
+</body>
+</html>
