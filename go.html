@@ -8,7 +8,7 @@
 <script>
 // ====== SETTINGS (edit only these two lines) ======
 var PIXEL_ID = '994374173752976';
-var BOT      = 'lutsk_electricity_queue_bot';
+var BOT = 'lutsk_electricity_queue_bot';
 // ==================================================
 </script>
 
@@ -24,24 +24,43 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', PIXEL_ID);
 fbq('track', 'PageView');
-fbq('track', 'Lead'); // use "Lead" as the conversion event in your ad set
+// Lead fires once per browser session (reloads / back button do not double-count)
+var leadSent = false;
+try { leadSent = sessionStorage.getItem('lead_sent') === '1'; } catch (e) {}
+if (!leadSent) {
+  fbq('track', 'Lead'); // use "Lead" as the conversion event in your ad set
+  try { sessionStorage.setItem('lead_sent', '1'); } catch (e) {}
+}
 </script>
 <!-- End Meta Pixel -->
 
 <script>
-// go.html?src=ad1  ->  https://t.me/lutsk_electricity_queue_bot?start=ad1
+// go.html?src=ad1 -> https://t.me/lutsk_electricity_queue_bot?start=ad1
 var q = new URLSearchParams(location.search);
 var src = (q.get('start') || q.get('src') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64);
 var url = 'https://t.me/' + BOT + (src ? '?start=' + src : '');
 document.addEventListener('DOMContentLoaded', function () {
   document.getElementById('link').href = url;
 });
-setTimeout(function () { location.replace(url); }, 800); // time for the Pixel to fire
+
+// Redirect once the Pixel library has loaded and sent its queued events
+// (short grace period), with a fallback so people are never stuck here.
+var redirected = false;
+function go() {
+  if (redirected) return;
+  redirected = true;
+  location.replace(url);
+}
+var fbScript = document.querySelector('script[src*="fbevents.js"]');
+if (fbScript) {
+  fbScript.addEventListener('load', function () { setTimeout(go, 500); });
+}
+setTimeout(go, 2500); // fallback if the Pixel is blocked or slow
 </script>
 <noscript><meta http-equiv="refresh" content="1; url=https://t.me/lutsk_electricity_queue_bot"></noscript>
 <style>
-  body{font-family:system-ui,sans-serif;max-width:420px;margin:20vh auto;padding:0 16px;text-align:center;color:#222}
-  a{color:#0088cc}
+body{font-family:system-ui,sans-serif;max-width:420px;margin:20vh auto;padding:0 16px;text-align:center;color:#222}
+a{color:#0088cc}
 </style>
 </head>
 <body>
